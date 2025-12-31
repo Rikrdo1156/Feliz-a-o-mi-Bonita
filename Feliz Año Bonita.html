@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Feliz Año Nuevo - Lady</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+/* ================================
+   AJUSTE EXACTO PARA ANDROID
+================================ */
+:root {
+    --vh: 1vh;
+}
+
+html, body {
+    width: 100%;
+    height: calc(var(--vh) * 100);
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: radial-gradient(circle at bottom, #020824 0%, #000000 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Ocultar scroll */
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Canvas fuegos */
+#canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: calc(var(--vh) * 100);
+    z-index: 1;
+}
+
+/* Capas */
+.content-layer {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: calc(var(--vh) * 100);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.interactive { pointer-events: auto; }
+
+/* Transiciones */
+.fade-out { opacity: 0; transition: opacity 1s ease-out; }
+.fade-in { opacity: 1 !important; transition: opacity 0.8s ease-in; }
+
+/* Fotos */
+#current-photo {
+    position: absolute;
+    inset: 0;
+    width: 100vw;
+    height: calc(var(--vh) * 100);
+    object-fit: cover;
+    object-position: center;
+    z-index: 5;
+    filter: brightness(0.7) contrast(1.1);
+    transition: opacity 0.5s ease-in-out;
+    will-change: opacity, transform;
+}
+
+/* Glow */
+@keyframes glow {
+    from { text-shadow: 0 0 10px #fff, 0 0 20px #e60073; }
+    to { text-shadow: 0 0 20px #fff, 0 0 40px #ff4da6; }
+}
+.animate-glow { animation: glow 1.5s infinite alternate; }
+
+/* Botón */
+@keyframes pulse-btn {
+    0% { transform: scale(1); box-shadow: 0 0 0 rgba(220,38,38,.7); }
+    70% { transform: scale(1.1); box-shadow: 0 0 20px rgba(220,38,38,0); }
+    100% { transform: scale(1); }
+}
+.btn-pulse { animation: pulse-btn 2s infinite; }
+
+/* Cuenta regresiva */
+#countdown-number {
+    font-size: clamp(8rem, 35vw, 14rem);
+    font-weight: 900;
+    color: white;
+    text-shadow: 0 0 40px rgba(0,0,0,0.9);
+    line-height: 1;
+    z-index: 20;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="canvas"></canvas>
+
+<!-- CAPA 1 -->
+<div id="layer-typing" class="content-layer">
+  <div class="max-w-4xl px-6 interactive">
+    <div class="bg-black/75 backdrop-blur-xl p-6 rounded-3xl border border-white/20">
+      <div id="typewriter-text" class="text-white text-lg md:text-2xl leading-relaxed whitespace-pre-wrap max-h-[60vh] overflow-y-auto scrollbar-hide"></div>
+      <div id="button-wrapper" class="hidden mt-6 flex justify-center">
+        <button onclick="iniciarCuentaRegresiva()" class="bg-red-600 text-white text-2xl font-bold px-12 py-4 rounded-full btn-pulse">
+          Presionar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CAPA 2 -->
+<div id="layer-countdown" class="content-layer hidden opacity-0">
+  <img id="current-photo" src="" alt="Recuerdo">
+  <div>
+    <span id="countdown-number">5</span>
+  </div>
+</div>
+
+<!-- CAPA 3 -->
+<div id="layer-celebration" class="content-layer hidden opacity-0">
+  <div class="text-center space-y-6 px-4">
+    <h1 class="text-6xl md:text-8xl font-black text-yellow-400">¡Feliz Año Nuevo!</h1>
+    <div class="text-[12rem] font-black text-white animate-glow leading-none">2026</div>
+    <p class="text-white text-xl italic bg-black/50 p-4 rounded-xl">
+      "Gracias por ser parte de mi vida, TQM Lady 💕"
+    </p>
+  </div>
+</div>
+
+<script>
+// -------- FIX VIEWPORT ANDROID --------
+function fixViewportHeight() {
+    const vh = window.innerHeight * 0.01;
+    document.documentElement.style.setProperty('--vh', `${vh}px`);
+}
+fixViewportHeight();
+window.addEventListener('resize', fixViewportHeight);
+
+// -------- FOTOS --------
+const FOTOS = ["foto1.jpg","foto2.jpg","foto3.jpg","foto4.jpg","foto5.jpg"];
+
+// Precarga
+FOTOS.forEach(src => { const i = new Image(); i.src = src; });
+
+// -------- MENSAJE --------
+const MENSAJE_TEXTO = `Hoy doy gracias a Dios porque despido el año talvez no a tu lado como me gustaría, pero si sabiendo que eres parte de mi vida, cada momento que este año pude pasar contigo fueron mis mejores momentos (me gusta coleccionar momentos contigo), gracias por permitirme ser parte de tu vida, tus días, de los bonitos y malos momentos, espero este nuevo año, también me permitas ser parte de ella.
+
+Deseo que este año nuevo venga lleno de bendiciones para Ud. mor y su familia también, que todas las metas que te propongas se cumplan.
+
+Antes que acabe este año, le he pedido a Dios (🥹😢😭), que nos guie en cada paso que demos, que nos permita fortalecer nuestra amistad y lo que Ud. y yo tenemos, un fuerte abrazo 🫂 y un besito es su frente, no se si hoy te lo he dicho, talvez no, pero TE QUIERO LADY JIMENEZ.``;
+
+const VELOCIDAD = 45;
+let idx = 0;
+
+const txt = document.getElementById("typewriter-text");
+const btn = document.getElementById("button-wrapper");
+
+function escribir() {
+  if (idx < MENSAJE_TEXTO.length) {
+    txt.textContent += MENSAJE_TEXTO[idx++];
+    txt.scrollTop = txt.scrollHeight;
+    setTimeout(escribir, VELOCIDAD);
+  } else {
+    btn.classList.remove("hidden");
+  }
+}
+
+// -------- CUENTA REGRESIVA --------
+function iniciarCuentaRegresiva() {
+  const l1 = document.getElementById("layer-typing");
+  const l2 = document.getElementById("layer-countdown");
+  const num = document.getElementById("countdown-number");
+  const img = document.getElementById("current-photo");
+
+  l1.classList.add("fade-out");
+  setTimeout(() => {
+    l1.style.display = "none";
+    l2.classList.remove("hidden");
+    l2.classList.add("fade-in");
+
+    let c = 5;
+    const run = () => {
+      if (c > 0) {
+        num.textContent = c;
+        img.style.opacity = 0;
+        setTimeout(() => {
+          img.src = FOTOS[5 - c];
+          img.style.opacity = 1;
+        }, 50);
+        c--;
+        setTimeout(run, 2000);
+      } else {
+        l2.classList.add("fade-out");
+        setTimeout(() => {
+          l2.style.display = "none";
+          document.getElementById("layer-celebration").classList.remove("hidden");
+        }, 1000);
+      }
+    };
+    run();
+  }, 1000);
+}
+
+// -------- FUEGOS --------
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener("resize", resize);
+
+function animar() {
+  ctx.fillStyle = "rgba(0,0,0,0.25)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  requestAnimationFrame(animar);
+}
+
+escribir();
+animar();
+</script>
+
+</body>
+</html>
